@@ -161,3 +161,23 @@ ir=function(id){
 C.d="#1f4fb0";
 D.rosa=D.rosa.map(f=>f.replace(/r/g,"a").replace(/o/g,"d"));
 document.querySelectorAll('[data-dibujo="rosa"]').forEach(e=>e.innerHTML=svg(D.rosa));
+
+
+// ---------- Ajustar la pelea a la pantalla ----------
+const ajuste=document.createElement("style");
+ajuste.textContent=`
+main:has(#batalla:not([hidden])){height:100svh;min-height:0;padding:1svh 12px;overflow:hidden}
+#batalla .enemigo{width:min(170px,16svh)!important}
+#batalla p{margin:.6svh 0!important;font-size:min(18px,2.4svh)}
+#aviso{min-height:10svh!important;font-size:min(20px,2.4svh)!important;padding:.8svh 8px;line-height:1.4}
+#arena{width:min(100%,40svh)!important;max-width:100%!important;height:auto}
+#batalla #arena + div{height:12svh!important;margin-top:.8svh!important;font-size:min(18px,2.3svh)}
+#batalla #menu{gap:.8svh}
+#menu button{min-height:6svh;padding:0;font-size:min(18px,2.4svh)}
+#hp{font-size:inherit}
+#batalla p + div:not(#menu){height:min(20px,2.4svh)!important;margin:.5svh auto!important}
+`;
+document.head.append(ajuste);
+
+const reposoVida=reposo;
+reposo=m=>reposoVida(m.replace("Tu HP","Tu vida").replace("Recuperas HP","Recuperas vida"));
