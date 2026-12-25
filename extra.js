@@ -7,12 +7,15 @@ document.addEventListener("click",e=>{
 // ---------- Carta: correcciones y cortes por oraciones ----------
 const texto=CARTA.join("\n\n")
   .replace(/\s*\(sí, todavía suena raro contar hasta dos\)/,"")
-  .replace("simples adornos","adornos");
+  .replace("simples adornos","adornos")
+  .replace(" que terminó siendo tu sello","")
+  .replace("me avisaste que adentro venían tus mensajes","me avisaste que podía abrirlos")
+  .replace("y el paseo por el Prado con ese picnic","y ese día con ese picnic")
+  .replace("en la madrugada del 25 de diciembre","en la mañana del 24 de diciembre");
 HOJAS.length=0;
 for(const parrafo of texto.split(/\n\s*\n/)){
   const frases=[];
   for(const f of parrafo.match(/[^.!?]+(?:[.!?]+["”)]*|$)\s*/g)){
-    // no cortar si lo que sigue empieza en minúscula
     if(frases.length&&/^[a-záéíóúñ]/.test(f))frases[frases.length-1]+=f;
     else frases.push(f);
   }
@@ -23,7 +26,6 @@ for(const parrafo of texto.split(/\n\s*\n/)){
   }
   HOJAS.push(h.trim());
 }
-// Juntar el encabezado y presentar los recuerdos
 HOJAS.splice(0,2,HOJAS[0]+"\n\n"+HOJAS[1]);
 const i0=HOJAS.findIndex(h=>h.startsWith("Si miro atrás"));
 if(i0>=0)HOJAS.splice(i0,0,"Recapitulemos lo que vivimos...");
@@ -102,8 +104,6 @@ hoja=function(n){
     if(i>=t.length)clearInterval(reloj);
   },30);
 };
-const irAntes=ir;
-ir=function(id){limpiar();irAntes(id)};
 
 // ---------- Pelea clara y con barras de vida ----------
 FRASES.splice(0,4,
@@ -129,3 +129,28 @@ new MutationObserver(()=>{
   relleno.style.background=v>8?"#ffe14d":"#e3314d";
 }).observe($("#hp"),{childList:true,characterData:true,subtree:true});
 $("#dist").style.cssText="width:180px;height:18px;vertical-align:middle";
+
+// ---------- Final: guardar la partida ----------
+const final=$("#final"),msj=final.querySelector(".dialogo"),otra=final.querySelector("[data-ir]");
+msj.style.whiteSpace="pre-wrap";
+const opciones=document.createElement("div");
+opciones.innerHTML='<button>Sí</button> <button>Todavía no</button>';
+msj.after(opciones);
+const [si,no]=opciones.children;
+
+si.onclick=()=>{
+  opciones.hidden=true;
+  [72,76,79,84].forEach((n,i)=>nota(n,i*.12,.5));
+  escribir(msj,"Partida guardada.\n\nInventario: una rosa que no se marchita, un vale por un mate calientito y una carta.\n\nPróximo capítulo: cinco minutos, diez, o una tarde entera sin mirar el reloj.");
+  ["rosa","mate","corazon"].forEach((d,i)=>setTimeout(()=>{if(!final.hidden)aparece(d)},i*700));
+  otra.hidden=false;
+};
+no.onclick=()=>escribir(msj,"Está bien, no hay prisa. La partida te espera.");
+
+// ---------- Cambio de pantalla ----------
+const irAntes=ir;
+ir=function(id){
+  limpiar();
+  if(id==="final"){opciones.hidden=false;otra.hidden=true}
+  irAntes(id);
+};
