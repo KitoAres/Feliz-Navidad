@@ -1,110 +1,127 @@
 const $=s=>document.querySelector(s);
-let pag=0,audio=null,fin,escribe,abriendo=false;
 
-// Dibujos en pixel art
-const DIBUJOS={
+// Dibujos en pixeles
+const D={
+  regalo:["..bb..bb..",".b..bb..b.","..bbbbbb..","rrrrbbrrrr","rrrrbbrrrr",".rrrbbrrr.",".rrrbbrrr.",".rrrbbrrr."],
   rosa:["...rrrr...","..rrorrr..",".rroorror.",".rorrroor.",".rroooorr.","..rrrrrr..","v..rrrr..v","vvv.vv.vvv",".vvvvvvvv.","....vv...."],
-  rana:[".vv....vv.","vbbv..vbbv","vbnvvvvbnv","vvvvvvvvvv","vrvvvvvvrv","vvnnnnnnvv",".vvvvvvvv.","vv.vvvv.vv"]
+  rana:[".vv....vv.","vbbv..vbbv","vbnvvvvbnv","vvvvvvvvvv","vrvvvvvvrv","vvnnnnnnvv",".vvvvvvvv.","vv.vvvv.vv"],
+  sobre:["bbbbbbbbbb","bnbbbbbbnb","bbnbbbbnbb","bbbnrrnbbb","bbbbrrbbbb","bbbbbbbbbb"],
+  nube:["...mmmm...","..mmmmmm..",".mmmmmmmm.","mmbnmmnbmm","mmmmmmmmmm","mmmmnnmmmm",".mmnmmnmm.",".m..mm..m."]
 };
-const COLOR={r:"#e3314d",o:"#7a0f22",v:"#3f9b63",b:"#fff",n:"#10251a"};
+const C={r:"#e3314d",o:"#7a0f22",v:"#3f9b63",b:"#fff",n:"#10251a",m:"#8a6bd1"};
 document.querySelectorAll("[data-dibujo]").forEach(e=>{
-  const d=DIBUJOS[e.dataset.dibujo];
-  e.innerHTML=`<svg viewBox="0 0 10 ${d.length}" aria-hidden="true">`+d.map((f,y)=>[...f].map((c,x)=>COLOR[c]?`<rect x="${x}" y="${y}" width="1" height="1" fill="${COLOR[c]}"/>`:"").join("")).join("")+"</svg>";
+  const d=D[e.dataset.dibujo];
+  e.innerHTML=`<svg viewBox="0 0 10 ${d.length}">`+d.map((f,y)=>[...f].map((c,x)=>C[c]?`<rect x="${x}" y="${y}" width="1" height="1" fill="${C[c]}"/>`:"").join("")).join("")+"</svg>";
 });
 
+// Sonido y música
+let audio,bucle;
+function nota(m,t=0,d=.2){
+  if(!audio)return;
+  const o=audio.createOscillator(),g=audio.createGain();
+  t+=audio.currentTime;
+  o.type="square";o.frequency.value=440*2**((m-69)/12);
+  g.gain.setValueAtTime(.04,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
+  o.connect(g).connect(audio.destination);o.start(t);o.stop(t+d);
+}
+const N=[67,69,67,64,67,69,67,64,74,74,71,72,72,67]; // Noche de paz
+function sonar(){N.forEach((n,i)=>nota(n,i*.6,.55));bucle=setTimeout(sonar,10000)}
+function musica(){
+  clearTimeout(bucle);
+  if(audio){audio.close();audio=null}else{audio=new AudioContext();sonar()}
+}
+$("#musica").onclick=musica;
+
 // Texto que se escribe solo
-function escribir(el){
-  clearInterval(escribe);
-  const t=el.dataset.texto;let i=0;
-  el.textContent="";
-  escribe=setInterval(()=>{el.textContent=t.slice(0,++i);if(i>=t.length)clearInterval(escribe)},40);
+let reloj;
+function escribir(el,t){
+  clearInterval(reloj);let i=0;
+  reloj=setInterval(()=>{
+    el.textContent=t.slice(0,++i);
+    if(i%3===0)nota(84,0,.03);
+    if(i>=t.length)clearInterval(reloj);
+  },25);
 }
 
+// Pantallas
 function ir(id){
+  clearInterval(reloj);cancelAnimationFrame(anim);
   document.querySelectorAll("section").forEach(s=>s.hidden=s.id!==id);
-  const d=$(`#${id} .dialogo`);if(d)escribir(d);
+  const d=$(`#${id} .dialogo`);if(d){d.textContent="";escribir(d,d.dataset.texto)}
+  if(id==="batalla")empezar();
   if(id==="carta")hoja(0);
-  if(id==="intro"){$("#caja").classList.remove("abierta");$("#carton").classList.remove("volteado");$("#leer").hidden=true;abriendo=false}
-  if(id==="final"){campanas();chispas(innerWidth/2,innerHeight/3)}
   scrollTo(0,0);
 }
+document.querySelectorAll("[data-ir]").forEach(b=>b.onclick=()=>{
+  if(b.closest("#intro")&&!audio)musica();
+  nota(76);ir(b.dataset.ir);
+});
 
+// Carta en cuadros de diálogo cortos
+const HOJAS=[];
+CARTA.join("\n\n").match(/[\s\S]{1,260}(\s|$)/g).forEach(t=>HOJAS.push(t.trim()));
+let pag=0;
 function hoja(n){
   pag=n;
-  $("#texto").textContent=CARTA[n];
-  $("article").scrollTop=0;
-  $("article").animate([{opacity:0,transform:"translateX(20px)"},{opacity:1,transform:"none"}],300);
-  $("#num").textContent=`${n+1} de ${CARTA.length}`;
-  $("#avance").value=(n+1)/CARTA.length;
+  escribir($("#texto"),HOJAS[n]);
+  $("#num").textContent=`${n+1} / ${HOJAS.length}`;
   $("#atras").disabled=!n;
-  $("#sigue").textContent=n===CARTA.length-1?"Ver el final":"Seguir";
 }
-const seguir=()=>pag<CARTA.length-1?hoja(pag+1):ir("final");
-const volver=()=>{if(pag)hoja(pag-1)};
+$("#sigue").onclick=()=>pag<HOJAS.length-1?hoja(pag+1):ir("final");
+$("#atras").onclick=()=>hoja(pag-1);
 
-document.querySelectorAll("[data-ir]").forEach(b=>b.onclick=()=>ir(b.dataset.ir));
-$("#sigue").onclick=seguir;
-$("#atras").onclick=volver;
-
-$("#caja").onclick=e=>{
-  if(abriendo)return;
-  abriendo=true;
-  e.currentTarget.classList.add("abierta");
-  const r=e.currentTarget.getBoundingClientRect();
-  chispas(r.x+r.width/2,r.y+r.height/3);
-  campanas();
-  setTimeout(()=>ir("rosa"),1100);
-};
-$("#carton").onclick=e=>{e.currentTarget.classList.toggle("volteado");$("#leer").hidden=false;nota(79,0,.2)};
-
-// Deslizar para pasar hojas
-let x0,y0;
-$("article").onpointerdown=e=>{x0=e.clientX;y0=e.clientY};
-$("article").onpointerup=e=>{
-  const dx=e.clientX-x0;
-  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(e.clientY-y0))dx<0?seguir():volver();
-};
-
-// Música: "Noche de paz"
-function nota(midi,cuando,dura){
-  if(!audio)return;
-  const t=audio.currentTime+cuando,o=audio.createOscillator(),g=audio.createGain();
-  o.type="triangle";o.frequency.value=440*2**((midi-69)/12);
-  g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+dura);
-  o.connect(g).connect(audio.destination);o.start(t);o.stop(t+dura);
+// Batalla
+const lienzo=$("#arena"),x=lienzo.getContext("2d"),botones=[...document.querySelectorAll("#menu button")];
+const FRASES=["* Le hablas sin filtros. La Distancia duda.","* Un abrazo que no sabe mentir. La Distancia se encoge.","* Mate calientito. La Distancia se ablanda.","* La rosa virtual brilla. La Distancia se desvanece."];
+let anim,rana,gotas,hp,turnos,activo,invencible;
+function empezar(){
+  hp=20;turnos=0;activo=false;rana={x:120,y:110};gotas=[];
+  $("#hp").textContent=hp;$("#dist").value=100;
+  $("#aviso").textContent="* ¡La Distancia aparece! Elige una acción y esquiva con la ranita.";
+  botones.forEach(b=>b.disabled=false);
+  pintar();
 }
-const campanas=()=>[72,76,79,84].forEach((n,i)=>nota(n,i*.1,.7));
-const N=[[67,1.5],[69,.5],[67,1],[64,3],[67,1.5],[69,.5],[67,1],[64,3],[74,2],[74,1],[71,3],[72,2],[72,1],[67,3]];
-function sonar(){
-  let t=.1;
-  for(const[n,d]of N){nota(n,t,d*.55+.4);t+=d*.55}
-  fin=setTimeout(sonar,(t+1.5)*1000);
+function pintar(){
+  x.fillStyle="#000";x.fillRect(0,0,240,140);
+  x.fillStyle="#8a6bd1";gotas.forEach(g=>x.fillRect(g.x,g.y,6,10));
+  D.rana.forEach((f,j)=>[...f].forEach((c,i)=>{if(C[c]){x.fillStyle=C[c];x.fillRect(rana.x-10+i*2,rana.y-8+j*2,2,2)}}));
 }
-function musica(si){
-  clearTimeout(fin);
-  if(audio){audio.close();audio=null}
-  if(si){audio=new AudioContext();sonar()}
-  $("#musica").setAttribute("aria-pressed",si);
+botones.forEach((b,i)=>b.onclick=()=>{
+  b.disabled=true;botones.forEach(o=>o.style.pointerEvents="none");
+  $("#aviso").textContent=FRASES[i];nota(72);
+  gotas=[];activo=true;invencible=0;
+  let cuadro=0;
+  const paso=()=>{
+    cuadro++;
+    if(cuadro%14===0&&cuadro<260)gotas.push({x:Math.random()*234,y:-10,v:1+Math.random()});
+    gotas.forEach(g=>{
+      g.y+=g.v;
+      if(cuadro>invencible&&Math.abs(g.x+3-rana.x)<9&&Math.abs(g.y+5-rana.y)<10){
+        hp=Math.max(1,hp-3);invencible=cuadro+40;$("#hp").textContent=hp;nota(45);
+      }
+    });
+    pintar();
+    if(cuadro<360){anim=requestAnimationFrame(paso);return}
+    activo=false;gotas=[];pintar();
+    $("#dist").value=100-25*++turnos;
+    botones.forEach(o=>o.style.pointerEvents="");
+    if(turnos===4)setTimeout(()=>{if(!$("#batalla").hidden)ir("premio")},800);
+    else $("#aviso").textContent="* Tu turno.";
+  };
+  anim=requestAnimationFrame(paso);
+});
+function mover(px,py){
+  if(!activo)return;
+  rana.x=Math.max(10,Math.min(230,px));rana.y=Math.max(8,Math.min(132,py));
 }
-$("#musica").onclick=()=>musica(!audio);
-$("#intro .btn").addEventListener("click",()=>{if(!audio)musica(true)});
-
-// Nieve, estrellas y destellos
-function punto(clase,css){
-  const i=document.createElement("i");
-  i.className=clase;i.style.cssText=css;
-  $("#cielo").append(i);return i;
+function dedo(e){
+  const r=lienzo.getBoundingClientRect();
+  mover((e.clientX-r.left)*240/r.width,(e.clientY-r.top)*140/r.height);
 }
-for(let i=0;i<35;i++){
-  punto("nieve",`left:${Math.random()*100}%;animation-duration:${7+Math.random()*8}s;animation-delay:-${Math.random()*12}s`);
-  punto("estrella",`left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:-${Math.random()*3}s`);
-}
-function chispas(x,y){
-  for(let n=0;n<24;n++){
-    const a=n/24*6.283,d=80+Math.random()*80;
-    const p=punto("chispa",`left:${x}px;top:${y}px;--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px`);
-    setTimeout(()=>p.remove(),900);
-  }
-}
+lienzo.onpointerdown=lienzo.onpointermove=dedo;
+addEventListener("keydown",e=>{
+  const m={ArrowLeft:[-9,0],ArrowRight:[9,0],ArrowUp:[0,-9],ArrowDown:[0,9]}[e.key];
+  if(m&&activo){e.preventDefault();mover(rana.x+m[0],rana.y+m[1])}
+});
 
 ir("intro");
