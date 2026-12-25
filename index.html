@@ -12,18 +12,18 @@
 <main>
   <section id="intro">
     <img class="yo" src="personaje/normal.gif" alt="Franco">
-    <p class="caja dialogo" data-texto="* Hola, Francin. Una nueva aventura te espera."></p>
+    <p class="caja dialogo" data-texto="Hola, Francin. Una nueva aventura te espera."></p>
     <button data-ir="regalo">▶ Empezar</button>
   </section>
 
   <section id="regalo" hidden>
     <button class="obj" data-ir="rosa" data-dibujo="regalo" aria-label="Abrir regalo"></button>
-    <p class="caja dialogo" data-texto="* Encontraste un regalo. Tócalo."></p>
+    <p class="caja dialogo" data-texto="Encontraste un regalo. Tócalo."></p>
   </section>
 
   <section id="rosa" hidden>
     <div class="obj" data-dibujo="rosa"></div>
-    <p class="caja dialogo" data-texto="* Una rosa, porque lo virtual no se marchita."></p>
+    <p class="caja dialogo" data-texto="Una rosa, porque lo virtual no se marchita."></p>
     <button data-ir="batalla">▶ Guardar rosa</button>
   </section>
 
@@ -40,7 +40,7 @@
 
   <section id="premio" hidden>
     <div class="obj" data-dibujo="rana"></div>
-    <p class="caja dialogo" data-texto="* ¡Ganaste! Obtienes: VALE POR UN MATE CALIENTITO y una carta."></p>
+    <p class="caja dialogo" data-texto="¡Ganaste! Obtienes un vale por un mate calientito y una carta."></p>
     <button class="obj chico" data-ir="carta" data-dibujo="sobre" aria-label="Abrir carta"></button>
     <p>Toca el sobre</p>
   </section>
@@ -55,7 +55,7 @@
   <section id="final" hidden>
     <h1>¡FELIZ SEGUNDA NAVIDAD!</h1>
     <img class="yo" src="personaje/happy.gif" alt="Franco sonriendo">
-    <p class="caja dialogo" data-texto="* La partida se guardó. Team rana siempre."></p>
+    <p class="caja dialogo" data-texto="¿Deseas guardar la partida?"></p>
     <button data-ir="intro">▶ Jugar otra vez</button>
   </section>
 </main>
