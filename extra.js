@@ -154,3 +154,10 @@ ir=function(id){
   if(id==="final"){opciones.hidden=false;otra.hidden=true}
   irAntes(id);
 };
+
+
+
+// ---------- Rosa azul ----------
+C.d="#1f4fb0";
+D.rosa=D.rosa.map(f=>f.replace(/r/g,"a").replace(/o/g,"d"));
+document.querySelectorAll('[data-dibujo="rosa"]').forEach(e=>e.innerHTML=svg(D.rosa));
