@@ -1,0 +1,10 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Para Francin</title>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya&family=Tangerine:wght@700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body>
+<div id="nieve" aria-hidden="true"></div><button id="musica" aria-label="Música" aria-pressed="false">♪</button>
+<main>
+<section id="intro"><img src="personaje/normal.gif" alt="Franco"><p>Hay algo esperando para ti…</p><button data-ir="regalo">Ver mi regalo</button></section>
+<section id="regalo" hidden><button id="caja" data-ir="sobre" aria-label="Abrir el regalo">🎁</button><p>Toca para abrir</p></section>
+<section id="sobre" hidden><div class="sobre">Para Francin</div><p>25 · 12 · 2026</p><button data-ir="carta">Abrir la carta</button></section>
+<section id="carta" hidden><article><p id="texto"></p></article><nav><button id="atras">Atrás</button><span id="num"></span><button id="sigue">Seguir</button></nav></section>
+<section id="final" hidden><h1>¡Feliz segunda Navidad!</h1><img src="personaje/happy.gif" alt="Franco sonriendo"><p>Con todo lo que sí es real 🐸</p><button data-ir="intro">Volver al inicio</button></section>
+</main><script src="carta.js"></script><script src="app.js"></script></body></html>

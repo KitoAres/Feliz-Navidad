@@ -1,0 +1,16 @@
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#000;color:#fff;font:18px/1.65 Alegreya,serif;text-align:center}
+main{min-height:100svh;display:grid;place-items:center;padding:56px 16px 24px;position:relative}
+section{width:min(100%,520px);animation:entra .5s both}
+img{height:min(46svh,380px);max-width:100%;image-rendering:pixelated}
+h1{font:700 clamp(2.6rem,12vw,4rem)/1.1 Tangerine,cursive;margin:0 0 8px}
+button{font:inherit;min-height:44px;padding:6px 22px;border:0;background:#c51d38;color:#fff;box-shadow:4px 4px 0 #4a000c;cursor:pointer}
+button:disabled{opacity:.3}button:focus-visible{outline:2px solid #fff;outline-offset:5px}
+#musica{position:fixed;top:8px;right:8px;z-index:2;background:none;box-shadow:none;opacity:.45}#musica[aria-pressed=true]{opacity:1}
+#caja{font-size:min(40vw,150px);background:none;box-shadow:none;animation:late 1.2s infinite alternate}
+.sobre{margin:auto;max-width:320px;padding:80px 16px;background:linear-gradient(155deg,transparent 49.6%,#0003 50%) left/50% 55% no-repeat,linear-gradient(-155deg,transparent 49.6%,#0003 50%) right/50% 55% no-repeat,#24704a;font:700 2.6rem Tangerine,cursive}
+article{background:#fff;color:#17050b;border-top:6px solid #24704a;padding:22px;height:62svh;overflow-y:auto;text-align:left;white-space:pre-wrap}
+nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+#nieve i{position:fixed;top:-8px;width:4px;height:4px;background:#fff;opacity:.5;pointer-events:none;animation:cae linear infinite}
+@keyframes entra{from{opacity:0}}@keyframes late{to{transform:scale(1.08)}}@keyframes cae{to{transform:translateY(105vh)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}#nieve{display:none}}
