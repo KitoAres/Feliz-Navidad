@@ -4,65 +4,59 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Para Francin</title>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya&family=Tangerine:wght@700&family=Pixelify+Sans&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="cielo" aria-hidden="true"></div>
-<button id="musica" aria-label="Música" aria-pressed="false">♪</button>
+<button id="musica">♪</button>
 <main>
   <section id="intro">
     <img class="yo" src="personaje/normal.gif" alt="Franco">
-    <p class="dialogo" data-texto="Hola, Francin. Hay algo esperando para ti…"></p>
-    <button class="btn" data-ir="regalo">Ver mi regalo</button>
+    <p class="caja dialogo" data-texto="* Hola, Francin. Una nueva aventura te espera."></p>
+    <button data-ir="regalo">▶ Empezar</button>
   </section>
 
   <section id="regalo" hidden>
-    <button id="caja" class="obj" aria-label="Abrir el regalo">
-      <svg viewBox="0 0 32 32" shape-rendering="crispEdges">
-        <path fill="#c51d38" d="M5 15h22v15H5z"/>
-        <path fill="#0004" d="M22 15h5v15h-5z"/>
-        <path fill="#fff" d="M14 15h4v15h-4z"/>
-        <g class="tapa">
-          <path fill="#e3314d" d="M3 9h26v6H3z"/>
-          <path fill="#fff" d="M14 9h4v6h-4zM9 4h5v2H9zM18 4h5v2h-5zM9 6h2v2H9zM21 6h2v2h-2zM11 8h10v1H11zM12 6h3v2h-3zM17 6h3v2h-3z"/>
-        </g>
-      </svg>
-    </button>
-    <p>Toca la caja</p>
+    <button class="obj" data-ir="rosa" data-dibujo="regalo" aria-label="Abrir regalo"></button>
+    <p class="caja dialogo" data-texto="* Encontraste un regalo. Tócalo."></p>
   </section>
 
   <section id="rosa" hidden>
-    <div class="pixel" data-dibujo="rosa"></div>
-    <p class="dialogo" data-texto="Una rosa, porque el papel no se marchita."></p>
-    <button class="btn" data-ir="sobre">Seguir</button>
+    <div class="obj" data-dibujo="rosa"></div>
+    <p class="caja dialogo" data-texto="* Una rosa, porque lo virtual no se marchita."></p>
+    <button data-ir="batalla">▶ Guardar rosa</button>
   </section>
 
-  <section id="sobre" hidden>
-    <button id="carton" aria-label="Voltear el sobre">
-      <span class="cara frente"><i></i><b>♥</b></span>
-      <span class="cara atras">Para Francin<small>25 de diciembre de 2026</small></span>
-    </button>
-    <p>Toca el sobre para voltearlo</p>
-    <button class="btn" id="leer" data-ir="carta" hidden>Abrir la carta</button>
+  <section id="batalla" hidden>
+    <div class="enemigo" data-dibujo="nube"></div>
+    <p>LA DISTANCIA <progress id="dist" max="100" value="100"></progress></p>
+    <p class="caja" id="aviso"></p>
+    <canvas id="arena" width="240" height="140"></canvas>
+    <p>FRANCIN · HP <span id="hp">20</span>/20</p>
+    <div id="menu">
+      <button>Hablar</button><button>Abrazar</button><button>Dar mate</button><button>Dar la rosa</button>
+    </div>
+  </section>
+
+  <section id="premio" hidden>
+    <div class="obj" data-dibujo="rana"></div>
+    <p class="caja dialogo" data-texto="* ¡Ganaste! Obtienes: VALE POR UN MATE CALIENTITO y una carta."></p>
+    <button class="obj chico" data-ir="carta" data-dibujo="sobre" aria-label="Abrir carta"></button>
+    <p>Toca el sobre</p>
   </section>
 
   <section id="carta" hidden>
-    <article><p id="texto"></p></article>
-    <progress id="avance" max="1"></progress>
-    <nav>
-      <button class="btn" id="atras">Atrás</button>
-      <span id="num"></span>
-      <button class="btn" id="sigue">Seguir</button>
-    </nav>
+    <img class="retrato" src="personaje/normal.gif" alt="">
+    <div class="caja hoja"><p id="texto"></p></div>
+    <p id="num"></p>
+    <button id="atras">◀ Atrás</button> <button id="sigue">Seguir ▶</button>
   </section>
 
   <section id="final" hidden>
-    <h1>¡Feliz segunda Navidad!</h1>
+    <h1>¡FELIZ SEGUNDA NAVIDAD!</h1>
     <img class="yo" src="personaje/happy.gif" alt="Franco sonriendo">
-    <div class="pixel rana" data-dibujo="rana"></div>
-    <p class="dialogo" data-texto="Con todo lo que sí es real. Team rana siempre."></p>
-    <button class="btn" data-ir="intro">Volver al inicio</button>
+    <p class="caja dialogo" data-texto="* La partida se guardó. Team rana siempre."></p>
+    <button data-ir="intro">▶ Jugar otra vez</button>
   </section>
 </main>
 <script src="carta.js"></script>
