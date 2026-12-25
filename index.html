@@ -1,10 +1,71 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Para Francin</title>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya&family=Tangerine:wght@700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body>
-<div id="nieve" aria-hidden="true"></div><button id="musica" aria-label="Música" aria-pressed="false">♪</button>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Para Francin</title>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya&family=Tangerine:wght@700&family=Pixelify+Sans&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="cielo" aria-hidden="true"></div>
+<button id="musica" aria-label="Música" aria-pressed="false">♪</button>
 <main>
-<section id="intro"><img src="personaje/normal.gif" alt="Franco"><p>Hay algo esperando para ti…</p><button data-ir="regalo">Ver mi regalo</button></section>
-<section id="regalo" hidden><button id="caja" data-ir="sobre" aria-label="Abrir el regalo">🎁</button><p>Toca para abrir</p></section>
-<section id="sobre" hidden><div class="sobre">Para Francin</div><p>25 · 12 · 2026</p><button data-ir="carta">Abrir la carta</button></section>
-<section id="carta" hidden><article><p id="texto"></p></article><nav><button id="atras">Atrás</button><span id="num"></span><button id="sigue">Seguir</button></nav></section>
-<section id="final" hidden><h1>¡Feliz segunda Navidad!</h1><img src="personaje/happy.gif" alt="Franco sonriendo"><p>Con todo lo que sí es real 🐸</p><button data-ir="intro">Volver al inicio</button></section>
-</main><script src="carta.js"></script><script src="app.js"></script></body></html>
+  <section id="intro">
+    <img class="yo" src="personaje/normal.gif" alt="Franco">
+    <p class="dialogo" data-texto="Hola, Francin. Hay algo esperando para ti…"></p>
+    <button class="btn" data-ir="regalo">Ver mi regalo</button>
+  </section>
+
+  <section id="regalo" hidden>
+    <button id="caja" class="obj" aria-label="Abrir el regalo">
+      <svg viewBox="0 0 32 32" shape-rendering="crispEdges">
+        <path fill="#c51d38" d="M5 15h22v15H5z"/>
+        <path fill="#0004" d="M22 15h5v15h-5z"/>
+        <path fill="#fff" d="M14 15h4v15h-4z"/>
+        <g class="tapa">
+          <path fill="#e3314d" d="M3 9h26v6H3z"/>
+          <path fill="#fff" d="M14 9h4v6h-4zM9 4h5v2H9zM18 4h5v2h-5zM9 6h2v2H9zM21 6h2v2h-2zM11 8h10v1H11zM12 6h3v2h-3zM17 6h3v2h-3z"/>
+        </g>
+      </svg>
+    </button>
+    <p>Toca la caja</p>
+  </section>
+
+  <section id="rosa" hidden>
+    <div class="pixel" data-dibujo="rosa"></div>
+    <p class="dialogo" data-texto="Una rosa, porque el papel no se marchita."></p>
+    <button class="btn" data-ir="sobre">Seguir</button>
+  </section>
+
+  <section id="sobre" hidden>
+    <button id="carton" aria-label="Voltear el sobre">
+      <span class="cara frente"><i></i><b>♥</b></span>
+      <span class="cara atras">Para Francin<small>25 de diciembre de 2026</small></span>
+    </button>
+    <p>Toca el sobre para voltearlo</p>
+    <button class="btn" id="leer" data-ir="carta" hidden>Abrir la carta</button>
+  </section>
+
+  <section id="carta" hidden>
+    <article><p id="texto"></p></article>
+    <progress id="avance" max="1"></progress>
+    <nav>
+      <button class="btn" id="atras">Atrás</button>
+      <span id="num"></span>
+      <button class="btn" id="sigue">Seguir</button>
+    </nav>
+  </section>
+
+  <section id="final" hidden>
+    <h1>¡Feliz segunda Navidad!</h1>
+    <img class="yo" src="personaje/happy.gif" alt="Franco sonriendo">
+    <div class="pixel rana" data-dibujo="rana"></div>
+    <p class="dialogo" data-texto="Con todo lo que sí es real. Team rana siempre."></p>
+    <button class="btn" data-ir="intro">Volver al inicio</button>
+  </section>
+</main>
+<script src="carta.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
